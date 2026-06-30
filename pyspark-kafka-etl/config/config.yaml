@@ -1,0 +1,31 @@
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topic_orders: "raw-orders"
+  topic_enriched: "enriched-orders"
+  consumer_group: "pyspark-etl-group"
+
+spark:
+  app_name: "EcommerceOrdersETL"
+  master: "local[*]"
+  checkpoint_dir: "/tmp/spark-checkpoints"
+  trigger_interval: "10 seconds"
+
+output:
+  parquet_path: "output/orders_aggregated"
+  enriched_path: "output/orders_enriched"
+  watermark_delay: "2 minutes"
+  window_duration: "5 minutes"
+  slide_duration: "1 minute"
+
+gcs:
+  bucket: "your-actual-bucket-name"
+  enriched_prefix: "ecommerce/orders_enriched"
+  aggregated_prefix: "ecommerce/orders_aggregated"
+
+bigquery:
+  project: "your-actual-gcp-project-id"
+  dataset: "ecommerce_etl"
+  table_enriched: "orders_enriched"
+  table_aggregated: "orders_aggregated"
+  location: "US"
+  write_disposition: "WRITE_APPEND"
